@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ENQUIRY_CORRIDORS,
   ENQUIRY_CURRENCIES,
@@ -62,6 +62,10 @@ export function EnquiryForm({
   const noteDefault = defaults?.note?.slice(0, 1000) || undefined;
   const [message, setMessage] = useState("");
   const [sentText, setSentText] = useState("");
+  // Until React attaches onSubmit, a press would fall back to a native GET
+  // submit that puts the visitor's details in the URL. Keep Send off till then.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const whatsApp = whatsAppHref(
     "Hello Zender desk. I would like to discuss a supplier or cross-border payment.",
   );
@@ -158,7 +162,11 @@ export function EnquiryForm({
           <textarea id={`${id}-note`} name="note" rows={3} placeholder="Supplier country, invoice reference, or anything the desk should know" defaultValue={noteDefault} className={`${fieldClass} resize-none`} />
         </div>
 
-        <button type="submit" className="btn btn-primary w-full gap-2">
+        <button
+          type="submit"
+          disabled={!ready}
+          className="btn btn-primary w-full gap-2 disabled:opacity-60"
+        >
           <WhatsAppIcon />
           Send to the desk
         </button>
