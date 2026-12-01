@@ -23,7 +23,6 @@ body {
 @layer base {
   p {
     text-align: justify;
-    hyphens: auto;
   }
 }
 
@@ -229,7 +228,6 @@ body {
 }
 .prose-zender li {
   text-align: justify;
-  hyphens: auto;
 }
 .prose-zender li + li {
   margin-top: 0.5rem;
