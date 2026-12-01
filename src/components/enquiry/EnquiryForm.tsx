@@ -11,8 +11,8 @@ import { CONTACT_EMAIL, whatsAppHref } from "@/lib/site";
 
 const fieldClass = "field";
 
-const FALLBACK_MESSAGE =
-  "The desk could not log this automatically. Send it straight to the desk below, your details are already filled in.";
+const SENT_MESSAGE =
+  "WhatsApp is open with your enquiry filled in. Tap send there to reach the desk.";
 
 /** Plain-text copy of the enquiry for the WhatsApp and email fallbacks. */
 function enquirySummary(data: FormData): string {
@@ -60,59 +60,28 @@ export function EnquiryForm({
   const currencyDefault = allowed(defaults?.currency, ENQUIRY_CURRENCIES) ?? "USD";
   const corridorDefault = allowed(defaults?.corridor, ENQUIRY_CORRIDORS) ?? "";
   const noteDefault = defaults?.note?.slice(0, 1000) || undefined;
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [fallbackText, setFallbackText] = useState("");
+  const [sentText, setSentText] = useState("");
   const whatsApp = whatsAppHref(
     "Hello Zender desk. I would like to discuss a supplier or cross-border payment.",
   );
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  /**
+   * For now the enquiry goes to the desk's WhatsApp, prefilled, instead of
+   * /api/enquiries: the HubSpot connector that route needs is not set up yet.
+   */
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("sending");
-    setMessage("");
-    setFallbackText("");
+    const data = new FormData(event.currentTarget);
+    if (String(data.get("companyWebsite") ?? "").trim()) return;
 
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const body = {
-      name: data.get("name"),
-      email: data.get("email"),
-      amount: data.get("amount"),
-      currency: data.get("currency"),
-      corridor: data.get("corridor"),
-      timeline: data.get("timeline"),
-      note: data.get("note"),
-      segment,
-      companyWebsite: data.get("companyWebsite"),
-    };
     const summary = enquirySummary(data);
-
-    try {
-      const response = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const result = (await response.json().catch(() => null)) as { error?: string } | null;
-      if (!response.ok) {
-        setStatus("error");
-        if (response.status === 400 && result?.error) {
-          setMessage(result.error);
-          return;
-        }
-        setMessage(FALLBACK_MESSAGE);
-        setFallbackText(summary);
-        return;
-      }
-      setStatus("sent");
-      setMessage("Sent to the treasury desk. We'll reply by email.");
-      form.reset();
-    } catch {
-      setStatus("error");
-      setMessage(FALLBACK_MESSAGE);
-      setFallbackText(summary);
+    const href = whatsAppHref(summary);
+    if (href && !window.open(href, "_blank", "noopener,noreferrer")) {
+      window.location.href = href;
     }
+    setSentText(summary);
+    setMessage(href ? SENT_MESSAGE : "Send your enquiry to the desk by email below.");
   }
 
   return (
@@ -189,35 +158,32 @@ export function EnquiryForm({
           <textarea id={`${id}-note`} name="note" rows={3} placeholder="Supplier country, invoice reference, or anything the desk should know" defaultValue={noteDefault} className={`${fieldClass} resize-none`} />
         </div>
 
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="btn btn-primary w-full disabled:opacity-60"
-        >
-          {status === "sending" ? "Sending…" : "Send to the desk"}
+        <button type="submit" className="btn btn-primary w-full gap-2">
+          <WhatsAppIcon />
+          Send to the desk
         </button>
 
         {message ? (
-          <p role="status" className={`text-sm ${status === "error" ? "text-red-700" : "text-zender-navy/70"}`}>
+          <p role="status" className="text-sm text-zender-navy/70">
             {message}
           </p>
         ) : null}
 
-        {fallbackText ? (
+        {sentText ? (
           <div className="flex flex-col gap-2 sm:flex-row">
-            {whatsAppHref(fallbackText) ? (
+            {whatsAppHref(sentText) ? (
               <a
-                href={whatsAppHref(fallbackText)!}
+                href={whatsAppHref(sentText)!}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary flex-1 gap-2"
               >
                 <WhatsAppIcon />
-                Send on WhatsApp
+                Open WhatsApp again
               </a>
             ) : null}
             <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(fallbackText)}`}
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(sentText)}`}
               className="btn btn-secondary flex-1"
             >
               Send by email
