@@ -1,10 +1,10 @@
 {
   "quoteCurrency": "NGN",
-  "updatedAt": "2026-09-08T08:11:00.000Z",
+  "updatedAt": "2026-12-07T09:27:00.000Z",
   "updatedBy": "manual",
   "rates": {
-    "USD": 1381,
-    "GBP": 1879,
-    "EUR": 1618
+    "USD": 1474,
+    "GBP": 1898,
+    "EUR": 1591
   }
 }
