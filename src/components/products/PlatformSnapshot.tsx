@@ -1,4 +1,7 @@
-import { BrowserChrome } from "@/components/products/ProductVisuals";
+import {
+  BrowserChrome,
+  IllustrativeNote,
+} from "@/components/products/ProductVisuals";
 import { OnboardingCta } from "@/components/ui/OnboardingCta";
 
 export function PlatformSnapshot() {
@@ -12,8 +15,8 @@ export function PlatformSnapshot() {
           <p className="lede">
             Zender does not have a mobile app. Clients onboard and manage
             activity through our web platform: monitor transfers, reference FX,
-            and reach a responsive treasury desk when a conversation is what
-            you need.
+            and reach a responsive treasury desk when a conversation is what you
+            need.
           </p>
           <ul className="mt-8 space-y-3 text-sm text-white/70">
             {[
@@ -32,35 +35,45 @@ export function PlatformSnapshot() {
           </div>
         </div>
 
-        <BrowserChrome>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              ["Balance", "₦12.4M"],
-              ["Pending", "3"],
-              ["FX pairs", "8"],
-            ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-zender-navy/10 p-4">
-                <p className="text-xs text-zender-navy/70">{label}</p>
-                <p className="mt-1 text-lg font-semibold text-zender-navy">{value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 space-y-2">
-            {[
-              ["Transfer to Accra", "Processing"],
-              ["FX trade USD→NGN", "Complete"],
-              ["Collection received", "New"],
-            ].map(([item, status]) => (
-              <div
-                key={item}
-                className="flex items-center justify-between rounded-lg border border-zender-navy/10 px-3 py-2.5 text-sm"
-              >
-                <span className="text-zender-navy/70">{item}</span>
-                <span className="text-xs font-semibold text-zender-teal">{status}</span>
-              </div>
-            ))}
-          </div>
-        </BrowserChrome>
+        <div>
+          <BrowserChrome>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                ["Transfers", "12"],
+                ["Pending", "3"],
+                ["FX pairs", "8"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-lg border border-zender-navy/10 p-4"
+                >
+                  <p className="text-xs text-zender-navy/70">{label}</p>
+                  <p className="mt-1 text-lg font-semibold text-zender-navy">
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 space-y-2">
+              {[
+                ["Transfer to Accra", "Processing"],
+                ["FX trade USD→NGN", "Complete"],
+                ["Collection received", "New"],
+              ].map(([item, status]) => (
+                <div
+                  key={item}
+                  className="flex items-center justify-between rounded-lg border border-zender-navy/10 px-3 py-2.5 text-sm"
+                >
+                  <span className="text-zender-navy/70">{item}</span>
+                  <span className="text-xs font-semibold text-zender-teal">
+                    {status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </BrowserChrome>
+          <IllustrativeNote className="text-white/70" />
+        </div>
       </div>
     </section>
   );

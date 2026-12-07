@@ -16,6 +16,9 @@ export const metadata = pageMetadata({
   keywords: ["cross-border payment services Nigeria", "OTC treasury Nigeria", "business FX Nigeria"],
 });
 
+/** Re-read desk rates hourly so the illustrations match the homepage. */
+export const revalidate = 3600;
+
 export default function ProductsPage() {
   return (
     <>

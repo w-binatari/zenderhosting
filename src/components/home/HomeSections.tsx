@@ -64,9 +64,9 @@ export function HomeWhoWeServe() {
               Built for African business in motion
             </h2>
             <p className="lede">
-              From SMEs and importers to remote teams and globally connected
-              professionals, Zender supports clients who need dependable
-              cross-border financial handling.
+              Built first for importers paying overseas suppliers. SMEs,
+              remote teams and globally connected professionals who need
+              dependable cross-border handling are supported too.
             </p>
 
             <ul className="mt-8 divide-y divide-zender-navy/10 border-y border-zender-navy/10">

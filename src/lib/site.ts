@@ -11,7 +11,7 @@ export const HERO_HEADLINE =
   "Africa's Cross Border Finance Partner, built on trust.";
 
 export const HERO_SUBCOPY =
-  "We help African businesses and individuals move money across borders with clearer communication, responsive handling, and execution built around long-term trust, not transactional noise.";
+  "We help Nigerian importers pay suppliers in China, Dubai, the UK, the US and Europe, with a responsive treasury desk and execution built on long-term trust. Other businesses and individuals moving money across borders are welcome too.";
 
 /** Swap to app.zenderfinance.com once that domain is attached to the zender-portal project. */
 export const ONBOARDING_URL = "https://zender-portal-alpha.vercel.app/login";
@@ -117,8 +117,8 @@ export const SERVICES = [
 export const PRODUCTS = SERVICES;
 
 export const CUSTOMER_PROFILES = [
-  "African SMEs",
   "Importers & exporters",
+  "African SMEs",
   "Startups & digital businesses",
   "Remote-first companies",
   "Freelancers",

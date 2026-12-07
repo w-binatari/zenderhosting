@@ -1,5 +1,20 @@
 import Image from "next/image";
 import { getCircleFlagUrl } from "@/lib/currency-flags";
+import type { DeskRateCode } from "@/lib/desk-rates";
+
+type DeskRates = Partial<Record<DeskRateCode, number>>;
+
+const naira = (value: number) =>
+  `₦${Math.round(value).toLocaleString("en-NG")}`;
+
+/** Small print under every product illustration: none of these screens is live yet. */
+export function IllustrativeNote({ className = "text-zender-navy/70" }: { className?: string }) {
+  return (
+    <p className={`mt-3 text-xs ${className}`}>
+      Illustration only. Not a live account, balance, rate or settlement time.
+    </p>
+  );
+}
 
 type ProductIconProps = {
   slug: string;
@@ -57,7 +72,7 @@ export function ProductIcon({ slug, className = "h-6 w-6" }: ProductIconProps) {
   );
 }
 
-export function TransferMockup() {
+export function TransferMockup({ gbpRate }: { gbpRate?: number }) {
   return (
     <div className="relative overflow-hidden rounded-lg border border-zender-navy/12 bg-white p-5">
       <div className="flex items-center justify-between border-b border-zender-navy/8 pb-4">
@@ -66,13 +81,15 @@ export function TransferMockup() {
           <p className="text-lg font-semibold text-zender-navy">£2,500.00</p>
         </div>
         <span className="rounded-md bg-zender-mint px-3 py-1 text-xs font-semibold text-zender-teal">
-          Live rate
+          Indicative rate
         </span>
       </div>
       <div className="mt-4 space-y-3">
         <div className="flex items-center justify-between rounded-lg bg-zender-mint/60 px-4 py-3">
           <span className="text-sm text-zender-navy/70">GBP → NGN</span>
-          <span className="font-semibold text-zender-navy">₦4,545,000</span>
+          <span className="font-semibold text-zender-navy">
+            {gbpRate ? naira(2500 * gbpRate) : "Quoted by the desk"}
+          </span>
         </div>
         <div className="flex items-center gap-3 rounded-lg border border-zender-navy/8 px-4 py-3">
           <Image
@@ -85,7 +102,7 @@ export function TransferMockup() {
           />
           <div>
             <p className="text-sm font-medium text-zender-navy">Lagos Business Account</p>
-            <p className="text-xs text-zender-navy/70">Settlement · Same day</p>
+            <p className="text-xs text-zender-navy/70">Settlement timing confirmed by the desk</p>
           </div>
         </div>
       </div>
@@ -97,16 +114,18 @@ export function TransferMockup() {
   );
 }
 
-export function FxMockup() {
+export function FxMockup({ usdRate }: { usdRate?: number }) {
   return (
     <div className="relative overflow-hidden rounded-lg border border-zender-navy/12 bg-white p-5">
       <div className="flex items-end justify-between">
         <div>
           <p className="text-xs text-zender-navy/70">USD / NGN</p>
-          <p className="text-2xl font-semibold text-zender-navy">1,378.21</p>
+          <p className="text-2xl font-semibold text-zender-navy">
+            {usdRate ? naira(usdRate) : "On request"}
+          </p>
         </div>
         <span className="rounded-md bg-zender-mint px-2.5 py-1 text-xs font-semibold text-zender-teal">
-          +0.12%
+          Indicative desk rate
         </span>
       </div>
       <svg viewBox="0 0 280 80" className="mt-4 w-full" aria-hidden="true">
@@ -175,20 +194,17 @@ export function CollectionsMockup() {
         </div>
       </div>
       <div className="mt-4 rounded-lg border border-dashed border-zender-teal/40 bg-zender-teal/5 px-4 py-3 text-center text-xs text-zender-navy/70">
-        Payment link · zender.finance/pay/acme-co
+        Payment link · example
       </div>
     </div>
   );
 }
 
-export function ProductMockup({ slug }: { slug: string }) {
+function mockupFor(slug: string, rates: DeskRates) {
   switch (slug) {
-    case "cross-border-payments":
-    case "cross-border-transfers":
-      return <TransferMockup />;
     case "fx-treasury":
     case "otc-treasury":
-      return <FxMockup />;
+      return <FxMockup usdRate={rates.USD} />;
     case "corporate-payments":
     case "lending-solutions":
       return <CorporateMockup />;
@@ -196,8 +212,18 @@ export function ProductMockup({ slug }: { slug: string }) {
     case "partnerships":
       return <CollectionsMockup />;
     default:
-      return <TransferMockup />;
+      return <TransferMockup gbpRate={rates.GBP} />;
   }
+}
+
+/** Rates come from the same desk store as the homepage, so the figures agree. */
+export function ProductMockup({ slug, rates = {} }: { slug: string; rates?: DeskRates }) {
+  return (
+    <div>
+      {mockupFor(slug, rates)}
+      <IllustrativeNote />
+    </div>
+  );
 }
 
 export function BrowserChrome({ children }: { children: React.ReactNode }) {

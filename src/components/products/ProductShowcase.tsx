@@ -1,7 +1,10 @@
 import { PRODUCTS } from "@/lib/site";
 import { ProductMockup } from "@/components/products/ProductVisuals";
+import { getDeskRatesStore } from "@/lib/desk-rates";
 
-export function ProductShowcase() {
+export async function ProductShowcase() {
+  const { rates } = await getDeskRatesStore();
+
   return (
     <section className="section bg-white">
       <div className="mx-auto max-w-6xl space-y-24">
@@ -16,7 +19,7 @@ export function ProductShowcase() {
                 reversed ? "lg:[&>*:first-child]:order-2" : ""
               }`}
             >
-              <ProductMockup slug={product.slug} />
+              <ProductMockup slug={product.slug} rates={rates} />
 
               <div>
                 <h2 className="section-h2 text-zender-navy">{product.title}</h2>
