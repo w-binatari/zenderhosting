@@ -13,6 +13,7 @@ const STATIC_PATHS: { path: string; priority: number; changeFrequency: "daily" |
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
   { path: "/cookies", priority: 0.2, changeFrequency: "monthly" },
 ];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ENQUIRY_CORRIDORS,
@@ -170,6 +171,14 @@ export function EnquiryForm({
           <WhatsAppIcon />
           Send to the desk
         </button>
+
+        <p className="text-xs text-zender-navy/70">
+          Your details go to the desk on WhatsApp. See our{" "}
+          <Link href="/privacy" className="text-link">
+            Privacy Policy
+          </Link>
+          .
+        </p>
 
         {message ? (
           <p role="status" className="text-sm text-zender-navy/70">

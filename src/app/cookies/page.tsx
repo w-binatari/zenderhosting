@@ -63,6 +63,13 @@ export default function CookiesPage() {
               </div>
             ))}
             <p className="text-sm leading-relaxed text-zender-navy/70">
+              How we handle personal data more broadly is set out in our{" "}
+              <Link href="/privacy" className="text-link">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+            <p className="text-sm leading-relaxed text-zender-navy/70">
               Questions about cookies or this policy? Contact us at{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
                 {CONTACT_EMAIL}

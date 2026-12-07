@@ -102,12 +102,20 @@ export function Footer() {
               &copy; {new Date().getFullYear()} Zender Finance. All rights
               reserved.
             </p>
-            <Link
-              href="/cookies"
-              className="text-xs text-white/70 transition hover:text-white"
-            >
-              Cookie Policy
-            </Link>
+            <div className="flex gap-4">
+              <Link
+                href="/privacy"
+                className="text-xs text-white/70 transition hover:text-white"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/cookies"
+                className="text-xs text-white/70 transition hover:text-white"
+              >
+                Cookie Policy
+              </Link>
+            </div>
           </div>
           <p className="max-w-md text-center text-xs text-white/70 sm:text-right">
             Information on this website is provided for general reference. Final

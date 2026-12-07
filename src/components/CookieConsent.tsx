@@ -48,6 +48,10 @@ export function CookieConsent() {
           <Link href="/cookies" className="text-link whitespace-nowrap">
             Cookie Policy
           </Link>
+          {" · "}
+          <Link href="/privacy" className="text-link whitespace-nowrap">
+            Privacy Policy
+          </Link>
         </p>
         <button
           type="button"
